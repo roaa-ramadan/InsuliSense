@@ -3,7 +3,7 @@
 **Estimate your risk of insulin resistance from simple measurements.**
 The only lab value needed is HbA1c, a routine blood test.
 
-> 🔗 **Live demo:** https://insulisense-g2jbstcuxuem94xgniyqqd.streamlit.app/
+> 🔗 **Live demo:**  https://insulisense-g2jbstcuxuem94xgniyqqd.streamlit.app/
 
 <p align="center">
   <img src="screenshots/form.png" width="45%" alt="Input form">
@@ -90,6 +90,33 @@ InsuliSense/
 - Trained on US adults only; it may not generalize to other populations.
 - The inputs are self-measured (waist, weight), so errors in measurement affect the result.
 - **This tool is for awareness only. It is not a medical diagnosis.**
+
+## Market readiness
+
+**Value.** Existing screening questionnaires estimate the risk of *diabetes*. InsuliSense targets the
+earlier step, *insulin resistance*, which can be present years before blood sugar rises. It needs only
+measurements people can take at home plus one routine lab value (HbA1c), and it explains the result in
+plain language with simple next steps.
+
+**How it compares.**
+
+| Tool | What it estimates | Inputs | Lab test needed? |
+|---|---|---|---|
+| [CDC Prediabetes Risk Test](https://www.cdc.gov/prediabetes/risktest/about-the-test.html) | Prediabetes risk (score) | Questionnaire (age, height, weight, ...) | No |
+| [FINDRISC](https://www.mdcalc.com/calc/4000/findrisc-finnish-diabetes-risk-score) | Type 2 diabetes risk | Age, sex, BMI, blood pressure medication, past high glucose, activity, diet, family history | No |
+| [HOMA2 Calculator](https://www2.dtu.ox.ac.uk/homacalculator/) (Oxford) | Insulin sensitivity and beta-cell function | Fasting glucose and fasting insulin | **Yes, two tests** |
+| **InsuliSense** | **Insulin resistance risk** | Age, sex, height, weight, waist, HbA1c | **One routine test (HbA1c)** |
+
+InsuliSense sits between the two groups: more specific than diabetes questionnaires, and far easier to
+use than the HOMA calculators. It is a student prototype and has **not** been clinically validated, unlike
+the tools above.
+
+**Sustainability ideas.**
+- Retrain with newer NHANES cycles and other populations (for example, Middle East and North Africa data).
+- Add a version without HbA1c, and an Arabic interface, to reach more users.
+- Let users re-check over time and see how waist or weight changes affect their risk.
+- Partner with clinics or pharmacies as a free pre-screening step before blood tests.
+- Validate the model with real clinical data before any real-world use.
 
 ## Future work
 
