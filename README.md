@@ -3,7 +3,7 @@
 **Estimate your risk of insulin resistance from simple measurements.**
 The only lab value needed is HbA1c, a routine blood test.
 
-> 🔗 **Live demo:** _add the Streamlit link here after deployment_
+> 🔗 **Live demo:** https://insulisense-g2jbstcuxuem94xgniyqqd.streamlit.app/
 
 <p align="center">
   <img src="screenshots/form.png" width="45%" alt="Input form">
