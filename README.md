@@ -1,0 +1,102 @@
+# 🩺 InsuliSense
+
+**Estimate your risk of insulin resistance from simple measurements.**
+The only lab value needed is HbA1c, a routine blood test.
+
+> 🔗 **Live demo:** _add the Streamlit link here after deployment_
+
+<p align="center">
+  <img src="screenshots/form.png" width="45%" alt="Input form">
+  <img src="screenshots/result.png" width="45%" alt="Result card">
+</p>
+
+---
+
+## The problem
+
+Insulin resistance often goes unnoticed for years and can lead to type 2 diabetes.
+The standard way to measure it (HOMA-IR) needs fasting glucose **and** insulin blood tests,
+which most people never do. InsuliSense gives an early, easy estimate using measurements
+anyone can take at home (age, sex, height, weight, waist) plus one common lab value (HbA1c).
+
+**Who is it for?** Adults who want to know if they should talk to a doctor about a proper test.
+
+## How it works
+
+1. The user enters age, sex, height, weight, waist and HbA1c.
+2. BMI is calculated automatically.
+3. A Logistic Regression model returns the probability of insulin resistance.
+4. The app shows a risk level (low / moderate / high), the factors that affected the result,
+   and simple advice.
+
+## Data
+
+- **Source:** [NHANES 2015-2016](https://wwwn.cdc.gov/nchs/nhanes/) (US CDC), public data.
+- **Files used:** DEMO_I, BMX_I, GHB_I, GLU_I, INS_I, merged on `SEQN`.
+- **Size after cleaning:** 2,399 adults (age ≥ 18), no missing values.
+- **Label:** HOMA-IR = Glucose × Insulin / 405. `IR = 1` if HOMA-IR ≥ 2.5.
+- **Features:** Age, Female (0/1), BMI, Waist, HbA1c.
+
+**No data leakage:** Glucose and Insulin are used only to build the label.
+They are **not** model inputs. The train/test split is done first, and the scaler is fitted on the
+training set only.
+
+## Model and results
+
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Baseline (always predicts the most common class) | ~0.50 | 0.00 | 0.00 | 0.00 |
+| **Logistic Regression** | **0.75** | **0.78** | **0.69** | **0.73** |
+
+Evaluated on a held-out test set (20%, 480 people, stratified, `random_state=42`).
+
+<p align="center"><img src="confusion_matrix.png" width="50%" alt="Confusion matrix"></p>
+
+BMI and waist circumference are the strongest predictors, followed by HbA1c.
+
+## Run it locally
+
+```bash
+git clone https://github.com/roaa-ramadan/InsuliSense.git
+cd InsuliSense
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To retrain the model, download the five NHANES `.XPT` files into a `nhanes_data/` folder, then:
+
+```bash
+python nhanes_phase2.py   # exploration, cleaning, plots -> cleaned_nhanes.csv
+python train_model.py     # training and evaluation       -> model.pkl
+```
+
+## Project structure
+
+```
+InsuliSense/
+├── app.py                # Streamlit app
+├── nhanes_phase2.py      # data exploration and cleaning
+├── train_model.py        # training, evaluation, saving the model
+├── cleaned_nhanes.csv    # cleaned dataset
+├── model.pkl             # trained model + scaler
+├── confusion_matrix.png
+└── requirements.txt
+```
+
+## Limitations
+
+- The HOMA-IR cut-off (2.5) is a common convention, but it varies between studies and populations.
+- The model misses about **31%** of insulin-resistant people (recall 0.69), so a low result is not a guarantee.
+- Trained on US adults only; it may not generalize to other populations.
+- The inputs are self-measured (waist, weight), so errors in measurement affect the result.
+- **This tool is for awareness only. It is not a medical diagnosis.**
+
+## Future work
+
+- Compare with Random Forest and tune the decision threshold to raise recall.
+- Add a no-HbA1c version for users without lab results.
+- Arabic interface.
+
+## Author
+
+Roaa Ramadan, Machine Learning course project.
