@@ -42,6 +42,10 @@ anyone can take at home (age, sex, height, weight, waist) plus one common lab va
 **No data leakage:** Glucose and Insulin are used only to build the label.
 They are **not** model inputs. The train/test split is done first, and the scaler is fitted on the
 training set only.
+<p align="center">
+  <img src="screenshots/heatmap.png" width="45%" alt="Correlation heatmap">
+  <img src="screenshots/distributions.png" width="45%" alt="Feature distributions">
+</p>
 
 ## Model and results
 
