@@ -1,10 +1,11 @@
-
 import pickle
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+from features import add_features, RAW, SOURCE
 
 st.set_page_config(page_title="InsuliSense", page_icon="🩺", layout="centered")
+
 
 st.markdown("""
 <style>
@@ -38,7 +39,6 @@ st.markdown("""
 .section {color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em;
     text-transform: uppercase; margin: .2rem 0 .4rem;}
 
-/* nicer input boxes (work in light and dark) */
 div[data-baseweb="input"], div[data-baseweb="select"] > div {
     background: var(--chip) !important; border: 1px solid var(--border) !important;
     border-radius: 12px !important;
@@ -97,6 +97,7 @@ div[data-testid="stFormSubmitButton"] button:hover {filter: brightness(1.1); col
 </style>
 """, unsafe_allow_html=True)
 
+
 @st.cache_resource
 def load_model():
     path = Path(__file__).parent / "model.pkl"
@@ -107,12 +108,18 @@ def load_model():
 def predict(age, is_female, height_cm, weight_kg, waist_cm, hba1c):
     saved = load_model()
     bmi = weight_kg / (height_cm / 100) ** 2
-    row = pd.DataFrame([[age, is_female, bmi, waist_cm, hba1c]],
-                       columns=saved["features"])
+    row = pd.DataFrame([[age, is_female, bmi, waist_cm, hba1c]], columns=RAW)
+    row = add_features(row)[saved["features"]]
     scaled = saved["scaler"].transform(row)
     prob = saved["model"].predict_proba(scaled)[0][1]
-    contrib = list(zip(saved["features"], saved["model"].coef_[0] * scaled[0]))
-    return prob, bmi, contrib
+
+
+    totals = {}
+    for name, c in zip(saved["features"], saved["model"].coef_[0] * scaled[0]):
+        key = SOURCE.get(name, name)
+        totals[key] = totals.get(key, 0) + c
+    return prob, bmi, list(totals.items())
+
 
 st.markdown("""
 <div class="hero">
@@ -189,4 +196,5 @@ if submitted:
 
     html = "\n".join(line.strip() for line in html.splitlines())
     st.markdown(html, unsafe_allow_html=True)
+
 

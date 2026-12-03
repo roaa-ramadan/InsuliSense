@@ -3,7 +3,7 @@
 **Estimate your risk of insulin resistance from simple measurements.**
 The only lab value needed is HbA1c, a routine blood test.
 
-> 🔗 **Live demo:**  https://insulisense-g2jbstcuxuem94xgniyqqd.streamlit.app/
+> 🔗 **Live demo: https://insulisense-g2jbstcuxuem94xgniyqqd.streamlit.app/
 
 <p align="center">
   <img src="screenshots/form.png" width="45%" alt="Input form">
@@ -35,7 +35,9 @@ anyone can take at home (age, sex, height, weight, waist) plus one common lab va
 - **Files used:** DEMO_I, BMX_I, GHB_I, GLU_I, INS_I, merged on `SEQN`.
 - **Size after cleaning:** 2,399 adults (age ≥ 18), no missing values.
 - **Label:** HOMA-IR = Glucose × Insulin / 405. `IR = 1` if HOMA-IR ≥ 2.5.
-- **Features:** Age, Female (0/1), BMI, Waist, HbA1c.
+- **Original features:** Age, Female (0/1), BMI, Waist, HbA1c.
+- **Engineered features (calculated from the original ones):** Waist/BMI ratio, BMI squared, Age squared,
+  and a flag `HbA1c_high` (1 if HbA1c ≥ 5.7, the usual prediabetes cut-off).
 
 **No data leakage:** Glucose and Insulin are used only to build the label.
 They are **not** model inputs. The train/test split is done first, and the scaler is fitted on the
@@ -46,7 +48,7 @@ training set only.
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
 | Baseline (always predicts the most common class) | ~0.50 | 0.00 | 0.00 | 0.00 |
-| **Logistic Regression** | **0.75** | **0.78** | **0.69** | **0.73** |
+| **Logistic Regression** | **0.76** | **0.78** | **0.71** | **0.75** |
 
 Evaluated on a held-out test set (20%, 480 people, stratified, `random_state=42`).
 
@@ -75,6 +77,7 @@ python train_model.py     # training and evaluation       -> model.pkl
 ```
 InsuliSense/
 ├── app.py                # Streamlit app
+├── features.py           # engineered features (shared by training and the app)
 ├── nhanes_phase2.py      # data exploration and cleaning
 ├── train_model.py        # training, evaluation, saving the model
 ├── cleaned_nhanes.csv    # cleaned dataset
@@ -86,7 +89,7 @@ InsuliSense/
 ## Limitations
 
 - The HOMA-IR cut-off (2.5) is a common convention, but it varies between studies and populations.
-- The model misses about **31%** of insulin-resistant people (recall 0.69), so a low result is not a guarantee.
+- The model misses about **29%** of insulin-resistant people (recall 0.71), so a low result is not a guarantee.
 - Trained on US adults only; it may not generalize to other populations.
 - The inputs are self-measured (waist, weight), so errors in measurement affect the result.
 - **This tool is for awareness only. It is not a medical diagnosis.**
@@ -120,9 +123,12 @@ the tools above.
 
 ## Future work
 
-- Compare with Random Forest and tune the decision threshold to raise recall.
-- Add a no-HbA1c version for users without lab results.
-- Arabic interface.
+- **Smartwatch and sensors:** connect the app to a smartwatch or a wearable sensor (for example a continuous glucose monitor)
+  so that measurements such as glucose level, heart rate, activity and sleep are read automatically instead of typed by hand.
+- **Track over time:** save the readings and show how the risk changes week by week, with alerts when it rises.
+- **Better accuracy:** the new sensor data (glucose, blood pressure) gives the model information the current five inputs do not have.
+- **Wider data:** retrain with more NHANES cycles and with data from other countries.
+- **Arabic interface** and a version for users without lab results.
 
 ## Author
 
