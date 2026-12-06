@@ -3,7 +3,7 @@
 **Estimate your risk of insulin resistance from simple measurements.**
 The only lab value needed is HbA1c, a routine blood test.
 
-> 🔗 **Live demo: https://insulisense-g2jbstcuxuem94xgniyqqd.streamlit.app/
+> 🔗 **Live demo:** _add the Render link here after deployment_ (the free server sleeps when unused, so the first load can take about 30 seconds)
 
 <p align="center">
   <img src="screenshots/form.png" width="45%" alt="Input form">
@@ -23,11 +23,59 @@ anyone can take at home (age, sex, height, weight, waist) plus one common lab va
 
 ## How it works
 
-1. The user enters age, sex, height, weight, waist and HbA1c.
-2. BMI is calculated automatically.
-3. A Logistic Regression model returns the probability of insulin resistance.
-4. The app shows a risk level (low / moderate / high), the factors that affected the result,
+1. The user enters age, sex, height, weight, waist and HbA1c in the web page.
+2. The page checks the values and sends them to the server.
+3. The server calculates BMI, adds the engineered features, and a Logistic Regression model
+   returns the probability of insulin resistance.
+4. The page shows a risk level (low / moderate / high), the factors that affected the result,
    and simple advice.
+
+## Architecture
+
+```
+Browser (HTML / CSS / JavaScript)
+        |  POST /predict (JSON)
+        v
+Flask server (server.py)
+        |  uses features.py and model.pkl
+        v
+Probability of insulin resistance (JSON)  ->  risk level and advice shown in the browser
+```
+
+- **Frontend** (`static/`): the form, input validation and the result card. Written from scratch, without UI libraries.
+- **Backend** (`server.py`): calculates BMI, adds the engineered features, scales them with the saved scaler and returns the probability.
+- **Model** (`model.pkl`): Logistic Regression, scaler and feature list, saved by `train_model.py`.
+
+## API
+
+`POST /predict`
+
+Request (JSON):
+
+```json
+{"age": 30, "sex": "Female", "height": 165, "weight": 70, "waist": 85, "hba1c": 5.4}
+```
+
+Response (200):
+
+```json
+{"probability": 0.42, "bmi": 25.7, "contributions": {"BMI": 0.8, "Waist": 0.3, "HbA1c": 0.1}}
+```
+
+Error (400):
+
+```json
+{"error": "waist must be between 40 and 200."}
+```
+
+Valid ranges: age 18-100, height 120-220 cm, weight 30-250 kg, waist 40-200 cm, HbA1c 3-15 %.
+
+## User guide
+
+1. Open the page and enter your age, sex, height, weight, waist and HbA1c.
+2. Press **Check my risk**.
+3. Read your risk level, the factors that raised it, and the advice.
+4. This is an awareness tool, not a diagnosis. If the risk is moderate or high, talk to a doctor.
 
 ## Data
 
@@ -39,13 +87,12 @@ anyone can take at home (age, sex, height, weight, waist) plus one common lab va
 - **Engineered features (calculated from the original ones):** Waist/BMI ratio, BMI squared, Age squared,
   and a flag `HbA1c_high` (1 if HbA1c ≥ 5.7, the usual prediabetes cut-off).
 
+<p align="center"><img src="screenshots/distributions.png" width="90%" alt="Feature distributions"></p>
+<p align="center"><img src="screenshots/heatmap.png" width="60%" alt="Correlation heatmap"></p>
+
 **No data leakage:** Glucose and Insulin are used only to build the label.
 They are **not** model inputs. The train/test split is done first, and the scaler is fitted on the
 training set only.
-<p align="center">
-  <img src="screenshots/heatmap.png" width="60%" alt="Correlation heatmap">
-  <img src="screenshots/distributions.png" width="90%" alt="Feature distributions">
-</p>
 
 ## Model and results
 
@@ -66,7 +113,7 @@ BMI and waist circumference are the strongest predictors, followed by HbA1c.
 git clone https://github.com/roaa-ramadan/InsuliSense.git
 cd InsuliSense
 pip install -r requirements.txt
-streamlit run app.py
+python server.py   # then open http://127.0.0.1:5000
 ```
 
 To retrain the model, download the five NHANES `.XPT` files into a `nhanes_data/` folder, then:
@@ -80,15 +127,27 @@ python train_model.py     # training and evaluation       -> model.pkl
 
 ```
 InsuliSense/
-├── app.py                # Streamlit app
-├── features.py           # engineered features (shared by training and the app)
+├── server.py             # Flask backend (loads the model, POST /predict)
+├── features.py           # engineered features (shared by training and the server)
+├── static/               # frontend
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 ├── nhanes_phase2.py      # data exploration and cleaning
 ├── train_model.py        # training, evaluation, saving the model
 ├── cleaned_nhanes.csv    # cleaned dataset
 ├── model.pkl             # trained model + scaler
 ├── confusion_matrix.png
+├── screenshots/
 └── requirements.txt
 ```
+
+## Deployment
+
+The app is deployed on [Render](https://render.com) from this repository.
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn server:app`
 
 ## Limitations
 
