@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InsuliSense</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <h1>🩺 InsuliSense</h1>
+      <p>Estimate your risk of insulin resistance using simple measurements.</p>
+      <div class="pills">
+        <span>⏱ 30 seconds</span>
+        <span>🧪 Only HbA1c needed</span>
+      </div>
+    </header>
+
+    <form id="form" class="card" novalidate>
+      <div class="section">About you</div>
+      <div class="grid">
+        <label>Age (years)
+          <input id="age" type="number" min="18" max="100" value="30" required>
+        </label>
+        <label>Sex
+          <select id="sex">
+            <option>Female</option>
+            <option>Male</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="section">Your body</div>
+      <div class="grid">
+        <label>Height (cm)
+          <input id="height" type="number" min="120" max="220" value="165" required>
+        </label>
+        <label>Weight (kg)
+          <input id="weight" type="number" min="30" max="250" value="70" required>
+        </label>
+        <label>Waist (cm)
+          <input id="waist" type="number" min="40" max="200" value="85" required>
+          <small>Measure around your belly, at the level of the navel.</small>
+        </label>
+        <label>HbA1c (%)
+          <input id="hba1c" type="number" min="3" max="15" step="0.1" value="5.4" required>
+          <small>The 3-month average blood sugar test.</small>
+        </label>
+      </div>
+
+      <p id="error" class="error" hidden></p>
+      <button id="submit" type="submit">Check my risk →</button>
+    </form>
+
+    <section id="result" class="result" hidden></section>
+
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
