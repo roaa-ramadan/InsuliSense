@@ -6,8 +6,8 @@ The only lab value needed is HbA1c, a routine blood test.
 > 🔗 **Live demo:** _add the Render link here after deployment_ (the free server sleeps when unused, so the first load can take about 30 seconds)
 
 <p align="center">
-  <img src="screenshots/form.png" width="45%" alt="Input form">
-  <img src="screenshots/result.png" width="45%" alt="Result card">
+  <img src="screenshots/form%202.png" width="45%" alt="Input form">
+  <img src="screenshots/results%20.png" width="45%" alt="Result card">
 </p>
 
 ---
