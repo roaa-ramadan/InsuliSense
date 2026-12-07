@@ -38,12 +38,12 @@ const ADVICE = {
 
 function riskLevel(prob) {
   if (prob < 0.35) {
-    return { label: "Low risk", color: "#16a34a", msg: "Your measurements look reassuring." };
+    return { label: "Low risk", color: "#16a34a", text: "#ffffff", msg: "Your measurements look reassuring." };
   }
   if (prob < 0.65) {
-    return { label: "Moderate risk", color: "#f59e0b", msg: "Some of your measurements are worth watching." };
+    return { label: "Moderate risk", color: "#f59e0b", text: "#1e293b", msg: "Some of your measurements are worth watching." };
   }
-  return { label: "High risk", color: "#dc2626", msg: "Your measurements suggest a higher chance of insulin resistance." };
+  return { label: "High risk", color: "#dc2626", text: "#ffffff", msg: "Your measurements suggest a higher chance of insulin resistance." };
 }
 
 function factorText(name, bmi) {
@@ -95,7 +95,7 @@ function readForm() {
 }
 
 function render(data) {
-  const { label, color, msg } = riskLevel(data.probability);
+  const { label, color, text, msg } = riskLevel(data.probability);
   const percent = Math.round(data.probability * 100);
 
   const strong = Object.entries(data.contributions)
@@ -116,6 +116,7 @@ function render(data) {
 
   const badge = el("div", "badge", label);
   badge.style.background = color;
+  badge.style.color = text;
 
   const note = el("div", "note");
   note.appendChild(el("b", null, "Not a diagnosis. "));
