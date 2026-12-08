@@ -11,6 +11,8 @@ const LIMITS = {
   hba1c: [3, 15],
 };
 
+const BMI_RANGE = [10, 80];
+
 const LABELS = {
   age: "Age",
   height: "Height",
@@ -89,6 +91,10 @@ function readForm() {
       return { error: `${LABELS[key]} must be between ${low} and ${high}.` };
     }
     values[key] = num;
+  }
+  const bmi = values.weight / Math.pow(values.height / 100, 2);
+  if (bmi < BMI_RANGE[0] || bmi > BMI_RANGE[1]) {
+    return { error: "Height and weight do not look consistent. Please check them." };
   }
   values.sex = document.getElementById("sex").value;
   return { values };
