@@ -7,7 +7,7 @@ The only lab value needed is HbA1c, a routine blood test.
 
 <p align="center">
   <img src="screenshots/form 2.png" width="45%" alt="Input form">
-  <img src="screenshots/results.png" width="45%" alt="Result card">
+  <img src="screenshots/results%20.png" width="45%" alt="Result card">
 </p>
 
 ---
