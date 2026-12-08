@@ -3,7 +3,7 @@
 **Estimate your risk of insulin resistance from simple measurements.**
 The only lab value needed is HbA1c, a routine blood test.
 
-> 🔗 **Live demo:** _add the Render link here after deployment_ (the free server sleeps when unused, so the first load can take about 30 seconds)
+> 🔗 **Live demo:**https://roaaramadan.pythonanywhere.com/
 
 <p align="center">
   <img src="screenshots/form 2.png" width="45%" alt="Input form">
