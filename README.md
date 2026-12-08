@@ -6,8 +6,8 @@ The only lab value needed is HbA1c, a routine blood test.
 > 🔗 **Live demo:** _add the Render link here after deployment_ (the free server sleeps when unused, so the first load can take about 30 seconds)
 
 <p align="center">
-  <img src="screenshots/form%202.png" width="45%" alt="Input form">
-  <img src="screenshots/results%20.png" width="45%" alt="Result card">
+  <img src="screenshots/form 2.png" width="45%" alt="Input form">
+  <img src="screenshots/results.png" width="45%" alt="Result card">
 </p>
 
 ---
@@ -68,7 +68,7 @@ Error (400):
 {"error": "waist must be between 40 and 200."}
 ```
 
-Valid ranges: age 18-100, height 120-220 cm, weight 30-250 kg, waist 40-200 cm, HbA1c 3-15 %.
+Valid ranges: age 18-100, height 120-220 cm, weight 30-250 kg, waist 40-200 cm, HbA1c 3-15 %, and the BMI calculated from height and weight must be between 10 and 80.
 
 ## User guide
 
