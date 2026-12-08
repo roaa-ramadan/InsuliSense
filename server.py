@@ -21,6 +21,9 @@ LIMITS = {
 }
 
 
+BMI_RANGE = (10, 80)
+
+
 def predict(age, is_female, height_cm, weight_kg, waist_cm, hba1c):
     bmi = weight_kg / (height_cm / 100) ** 2
     row = pd.DataFrame([[age, is_female, bmi, waist_cm, hba1c]], columns=RAW)
@@ -54,6 +57,9 @@ def predict_route():
             return jsonify(error=f"{key} must be between {low} and {high}."), 400
     if sex not in ("Female", "Male"):
         return jsonify(error="Sex must be Female or Male."), 400
+    bmi = values["weight"] / (values["height"] / 100) ** 2
+    if not BMI_RANGE[0] <= bmi <= BMI_RANGE[1]:
+        return jsonify(error="Height and weight do not look consistent. Please check them."), 400
 
     prob, bmi, contributions = predict(
         values["age"], 1 if sex == "Female" else 0,
