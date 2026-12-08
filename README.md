@@ -144,7 +144,7 @@ InsuliSense/
 
 ## Deployment
 
-The app is deployed on [Render](https://render.com) from this repository.
+The app is deployed on [pythonanywhere](https://render.com) from this repository.
 
 - Build command: `pip install -r requirements.txt`
 - Start command: `gunicorn server:app`
