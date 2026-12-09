@@ -3,11 +3,11 @@
 **Estimate your risk of insulin resistance from simple measurements.**
 The only lab value needed is HbA1c, a routine blood test.
 
-> 🔗 **Live demo:**https://roaaramadan.pythonanywhere.com/
+> 🔗 **Live demo:** [roaaramadan.pythonanywhere.com](https://roaaramadan.pythonanywhere.com)
 
 <p align="center">
-  <img src="screenshots/form 2.png" width="45%" alt="Input form">
-  <img src="screenshots/results%20.png" width="45%" alt="Result card">
+  <img src="screenshots/form.png" width="45%" alt="Input form">
+  <img src="screenshots/result.png" width="45%" alt="Result card">
 </p>
 
 ---
@@ -144,10 +144,21 @@ InsuliSense/
 
 ## Deployment
 
-The app is deployed on [pythonanywhere](https://render.com) from this repository.
+The app is deployed on [PythonAnywhere](https://www.pythonanywhere.com) (free plan) from this repository.
 
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn server:app`
+1. Clone the repository: `git clone https://github.com/roaa-ramadan/InsuliSense.git`
+2. Create a virtual environment and install the pinned libraries: `python3.13 -m venv ~/venv`, `source ~/venv/bin/activate`, `pip install -r requirements.txt`
+3. Create a web app with manual configuration (Python 3.13), set the virtualenv to `/home/roaaramadan/venv` and the source code folder to `/home/roaaramadan/InsuliSense`.
+4. In the WSGI configuration file, expose the Flask app:
+   ```python
+   import sys
+   path = '/home/roaaramadan/InsuliSense'
+   if path not in sys.path:
+       sys.path.insert(0, path)
+
+   from server import app as application
+   ```
+5. Press **Reload** on the Web tab.
 
 ## Limitations
 
