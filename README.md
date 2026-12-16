@@ -42,7 +42,7 @@ Flask server (server.py)
 Probability of insulin resistance (JSON)  ->  risk level and advice shown in the browser
 ```
 
-- **Frontend** (`static/`): the form, input validation and the result card. Written from scratch, without UI libraries.
+- **Frontend** (`static/`): the form, input validation and the result card.
 - **Backend** (`server.py`): calculates BMI, adds the engineered features, scales them with the saved scaler and returns the probability.
 - **Model** (`model.pkl`): Logistic Regression, scaler and feature list, saved by `train_model.py`.
 
