@@ -15,7 +15,6 @@ FILES = {
     "GLU_I": ["SEQN", "LBXGLU"],
     "INS_I": ["SEQN", "LBXIN"],
 }
-
 def read_table(name, cols):
     xpt = os.path.join(DATA_DIR, name + ".xpt")
     xpt_upper = os.path.join(DATA_DIR, name + ".XPT")
